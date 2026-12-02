@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.hidden {
+    display: none;
+}
+
+#content {
+    margin-top: 30px;
+}
+
+#typing {
+    font-size: 22px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.heart {
+    font-size: 80px;
+    margin-top: 20px;
+}
+
+.signature {
+    margin-top: 20px;
+    color: #ffb3c1;
+}
+#stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%{opacity:0.2}
+    50%{opacity:1}
+    100%{opacity:0.2}
+}
+
+/* Hearts */
+
+.heart-rain{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* Gallery */
+
+.gallery{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.gallery img{
+    width:200px;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid white;
+    opacity:0;
+    transform:translateY(50px);
+    animation:showPhoto 1.5s forwards;
+}
+
+.gallery img:nth-child(2){
+    animation-delay:1s;
+}
+
+.gallery img:nth-child(3){
+    animation-delay:2s;
+}
+
+@keyframes showPhoto{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
