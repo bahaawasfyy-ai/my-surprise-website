@@ -3,12 +3,19 @@ const content = document.getElementById("content");
 const typing = document.getElementById("typing");
 const music = document.getElementById("music");
 
+const password = "0704"; // غيرها لأي كلمة تحبها
+
 const message =
 "We may not have known each other for a long time, but every conversation with you has become one of my favorite parts of the day. This little website is just a small reminder that you're truly special ❤️";
 
-createStars();
-
 startBtn.addEventListener("click", () => {
+
+    const userPassword = prompt("Enter the secret word ❤️");
+
+    if (userPassword !== password) {
+        alert("Wrong password 💔");
+        return;
+    }
 
     content.style.display = "block";
 
@@ -16,10 +23,7 @@ startBtn.addEventListener("click", () => {
         music.play();
     }
 
-    createHeartRain();
-
     let i = 0;
-
     typing.innerHTML = "";
 
     const interval = setInterval(() => {
@@ -28,13 +32,14 @@ startBtn.addEventListener("click", () => {
 
         i++;
 
-        if(i >= message.length){
+        if (i >= message.length) {
             clearInterval(interval);
         }
 
-    },40);
+    }, 40);
 
 });
+
 
 function createStars(){
 
